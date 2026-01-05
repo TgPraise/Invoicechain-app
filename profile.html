@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - InvoiceChain</title>
+    <link rel="stylesheet" href="./profile.css">
+    <link rel="stylesheet" href="./global.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="dashboard.html" class="logo">
+                <!-- <div class="logo-icon">📄</div> -->
+                InvoiceChain
+            </a>
+            <div class="user-info">
+                <div class="wallet-badge" id="walletBadge">●●●● Connected</div>
+                <div class="user-avatar" id="userAvatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-invoice.html" class="nav-link">
+                        <span class="nav-icon">➕</span>
+                        <span>Create Invoice</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="marketplace.html" class="nav-link">
+                        <span class="nav-icon">🏪</span>
+                        <span>Marketplace</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transactions.html" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="payments.html" class="nav-link">
+                        <span class="nav-icon">💳</span>
+                        <span>Payment Tracking</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-header">
+                <div class="profile-avatar-large" id="profileAvatar">U</div>
+                <h1 class="profile-name" id="profileName">User Profile</h1>
+                <p class="profile-email">user@invoicechain.com</p>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Total Invoices</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">$45,230</div>
+                        <div class="stat-label">Total Volume</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">16</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">94.7%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">🔗 Wallet Information</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">Wallet Address</div>
+                        <div class="wallet-address" id="walletAddress"></div>
+                        <button class="copy-btn" onclick="copyWalletAddress()">📋 Copy Address</button>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">User ID</div>
+                        <div class="info-value" id="userId"></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Blockchain Network</div>
+                        <div class="info-value">Algorand Mainnet</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Member Since</div>
+                        <div class="info-value" id="memberSince"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">👤 Personal Information</h2>
+                <form id="profileForm">
+                    <div class="info-grid">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" id="fullName" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="phone" placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-input" id="company" placeholder="Your Company Ltd.">
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">🔄 Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">🎯 Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">📤</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Invoice Tokenized</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <span class="badge badge-success">Completed</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💸</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Invoice Purchased</div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                        <span class="badge badge-success">Completed</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">⏳</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Payment Pending</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                        <span class="badge badge-warning">Pending</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Payment Received</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                        <span class="badge badge-success">Completed</span>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🔗</div>
+                        <div class="activity-details">
+                            <div class="activity-title">Listed on Marketplace</div>
+                            <div class="activity-time">3 days ago</div>
+                        </div>
+                        <span class="badge badge-info">Active</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">⚙️ Account Settings</h2>
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="changePassword()">🔒 Change Password</button>
+                    <button class="btn btn-secondary" onclick="exportData()">📥 Export Data</button>
+                    <button class="btn btn-danger" onclick="disconnectWallet()">🚪 Disconnect Wallet</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.onload = function() {
+            if (localStorage.getItem('walletConnected') !== 'true') {
+                alert('Please connect your wallet first!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const walletAddress = localStorage.getItem('walletAddress');
+            const userId = localStorage.getItem('userId');
+            
+            if (walletAddress && userId) {
+                // Update navbar
+                const shortAddress = walletAddress.substring(0, 4) + '...' + walletAddress.substring(walletAddress.length - 4);
+                document.getElementById('walletBadge').textContent = shortAddress + ' ● Connected';
+                document.getElementById('userAvatar').textContent = userId.charAt(5);
+                
+                // Update profile header
+                document.getElementById('profileAvatar').textContent = userId.charAt(5);
+                document.getElementById('profileName').textContent = userId;
+                
+                // Update wallet info
+                document.getElementById('walletAddress').textContent = walletAddress;
+                document.getElementById('userId').textContent = userId;
+                
+                // Set member since date
+                const memberDate = new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                document.getElementById('memberSince').textContent = memberDate;
+                
+                // Load saved profile data
+                loadProfileData();
+            }
+        };
+
+        function loadProfileData() {
+            const profileData = JSON.parse(localStorage.getItem('profileData') || '{}');
+            
+            if (profileData.fullName) document.getElementById('fullName').value = profileData.fullName;
+            if (profileData.email) document.getElementById('email').value = profileData.email;
+            if (profileData.phone) document.getElementById('phone').value = profileData.phone;
+            if (profileData.company) document.getElementById('company').value = profileData.company;
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const profileData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                company: document.getElementById('company').value
+            };
+            
+            localStorage.setItem('profileData', JSON.stringify(profileData));
+            alert('✅ Profile updated successfully!');
+        });
+
+        function resetForm() {
+            if (confirm('Reset all changes?')) {
+                document.getElementById('profileForm').reset();
+                loadProfileData();
+            }
+        }
+
+        function copyWalletAddress() {
+            const address = document.getElementById('walletAddress').textContent;
+            navigator.clipboard.writeText(address).then(() => {
+                alert('✅ Wallet address copied to clipboard!');
+            });
+        }
+
+        function changePassword() {
+            alert('🔒 Password change functionality will be implemented with backend integration.');
+        }
+
+        function exportData() {
+            const data = {
+                userId: localStorage.getItem('userId'),
+                walletAddress: localStorage.getItem('walletAddress'),
+                profileData: JSON.parse(localStorage.getItem('profileData') || '{}'),
+                invoices: JSON.parse(localStorage.getItem('invoices') || '[]'),
+                transactions: JSON.parse(localStorage.getItem('transactions') || '[]')
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'invoicechain-data.json';
+            link.click();
+            
+            alert('✅ Data exported successfully!');
+        }
+
+        function disconnectWallet() {
+            if (confirm('Are you sure you want to disconnect your wallet? You will need to reconnect to access your account.')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

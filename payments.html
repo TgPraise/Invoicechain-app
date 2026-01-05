@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Tracking - InvoiceChain</title>
+    <link rel="stylesheet" href="./payments.css">
+    <link rel="stylesheet" href="./global.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="dashboard.html" class="logo">
+                <!-- <div class="logo-icon">📄</div> -->
+                InvoiceChain
+            </a>
+            <div class="user-info">
+                <div class="wallet-badge" id="walletBadge">●●●● Connected</div>
+                <div class="user-avatar" id="userAvatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span class="nav-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-invoice.html" class="nav-link">
+                        <span class="nav-icon">➕</span>
+                        <span>Create Invoice</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="marketplace.html" class="nav-link">
+                        <span class="nav-icon">🏪</span>
+                        <span>Marketplace</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transactions.html" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="payments.html" class="nav-link active">
+                        <span class="nav-icon">💳</span>
+                        <span>Payment Tracking</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Payment Tracking</h1>
+                <p class="page-subtitle">Monitor invoice payments and track settlement status in real-time</p>
+                
+                <div class="overview-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Total Outstanding</div>
+                        <div class="stat-value">$32,450</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Due This Week</div>
+                        <div class="stat-value">$8,200</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Overdue</div>
+                        <div class="stat-value">$5,500</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Paid This Month</div>
+                        <div class="stat-value">$28,900</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('pending')">⏳ Pending (5)</div>
+                    <div class="tab" onclick="switchTab('overdue')">⚠️ Overdue (2)</div>
+                    <div class="tab" onclick="switchTab('paid')">✅ Paid (12)</div>
+                    <div class="tab" onclick="switchTab('all')">📋 All Payments</div>
+                </div>
+
+                <!-- Pending Tab -->
+                <div class="tab-content active" id="pending-content">
+                    <div class="filter-section">
+                        <input type="text" class="filter-input" placeholder="Search invoices..." style="flex: 1;">
+                        <select class="filter-select">
+                            <option>All Clients</option>
+                            <option>Tech Solutions Inc.</option>
+                            <option>Global Manufacturing Co.</option>
+                            <option>Retail Dynamics LLC</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-grid">
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-001</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Tech Solutions Inc.</div>
+                                </div>
+                                <div class="payment-amount">$12,500</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Jan 15, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Left</span>
+                                    <span class="detail-value" style="color: #51cf66;">12 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-section">
+                                <div class="progress-label">
+                                    <span>Payment Progress</span>
+                                    <span>60%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 60%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="sendReminder('INV-2024-001')">📧 Send Reminder</button>
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2024-001')">📄 View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-003</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Retail Dynamics LLC</div>
+                                </div>
+                                <div class="payment-amount">$5,200</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Jan 20, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Left</span>
+                                    <span class="detail-value" style="color: #51cf66;">17 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-section">
+                                <div class="progress-label">
+                                    <span>Payment Progress</span>
+                                    <span>30%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 30%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="sendReminder('INV-2024-003')">📧 Send Reminder</button>
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2024-003')">📄 View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-005</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Healthcare Systems Ltd.</div>
+                                </div>
+                                <div class="payment-amount">$8,200</div>
+                            </div>
+
+                            <div class="alert alert-warning">
+                                <div class="alert-icon">⚡</div>
+                                <div>Due in 3 days - Consider sending a reminder</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Jan 06, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Left</span>
+                                    <span class="detail-value" style="color: #f59f00;">3 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+
+                            <div class="progress-section">
+                                <div class="progress-label">
+                                    <span>Payment Progress</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="sendReminder('INV-2024-005')">📧 Send Reminder</button>
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2024-005')">📄 View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overdue Tab -->
+                <div class="tab-content" id="overdue-content">
+                    <div class="payment-grid">
+                        <div class="payment-card">
+                            <div class="alert alert-danger">
+                                <div class="alert-icon">🚨</div>
+                                <div><strong>OVERDUE:</strong> Payment is 5 days past due date</div>
+                            </div>
+
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2023-098</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Prime Logistics Group</div>
+                                </div>
+                                <div class="payment-amount" style="color: #c92a2a;">$3,500</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Dec 28, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Overdue</span>
+                                    <span class="detail-value" style="color: #c92a2a;">5 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-overdue">Overdue</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot completed"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">Invoice Sent</div>
+                                        <div class="timeline-date">Nov 28, 2024</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot completed"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">First Reminder Sent</div>
+                                        <div class="timeline-date">Dec 20, 2024</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot pending"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">Payment Overdue</div>
+                                        <div class="timeline-date">Dec 28, 2024</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="sendUrgentReminder('INV-2023-098')">🚨 Send Urgent Notice</button>
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2023-098')">📄 View Details</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="alert alert-danger">
+                                <div class="alert-icon">🚨</div>
+                                <div><strong>OVERDUE:</strong> Payment is 12 days past due date</div>
+                            </div>
+
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2023-095</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Construction Partners Inc.</div>
+                                </div>
+                                <div class="payment-amount" style="color: #c92a2a;">$2,000</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Dec 21, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Overdue</span>
+                                    <span class="detail-value" style="color: #c92a2a;">12 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-overdue">Overdue</span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="sendUrgentReminder('INV-2023-095')">🚨 Send Urgent Notice</button>
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2023-095')">📄 View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paid Tab -->
+                <div class="tab-content" id="paid-content">
+                    <div class="payment-grid">
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-002</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Global Manufacturing Co.</div>
+                                </div>
+                                <div class="payment-amount" style="color: #51cf66;">$8,750</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Paid Date</span>
+                                    <span class="detail-value">Jan 02, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Payment Method</span>
+                                    <span class="detail-value">Blockchain Transfer</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-paid">Paid</span>
+                                </div>
+                            </div>
+
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-dot completed"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">Invoice Issued</div>
+                                        <div class="timeline-date">Dec 03, 2024</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot completed"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">Payment Received</div>
+                                        <div class="timeline-date">Jan 02, 2025</div>
+                                    </div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-dot completed"></div>
+                                    <div class="timeline-content">
+                                        <div class="timeline-title">Funds Settled</div>
+                                        <div class="timeline-date">Jan 02, 2025</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2024-002')">📄 View Receipt</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-004</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Prime Logistics Group</div>
+                                </div>
+                                <div class="payment-amount" style="color: #51cf66;">$18,900</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Paid Date</span>
+                                    <span class="detail-value">Dec 30, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Payment Method</span>
+                                    <span class="detail-value">Wire Transfer</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-paid">Paid</span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2024-004')">📄 View Receipt</button>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2023-099</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Tech Solutions Inc.</div>
+                                </div>
+                                <div class="payment-amount" style="color: #51cf66;">$6,500</div>
+                            </div>
+
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Paid Date</span>
+                                    <span class="detail-value">Dec 28, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Payment Method</span>
+                                    <span class="detail-value">Blockchain Transfer</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-paid">Paid</span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-secondary" onclick="viewDetails('INV-2023-099')">📄 View Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Payments Tab -->
+                <div class="tab-content" id="all-content">
+                    <div class="filter-section">
+                        <input type="text" class="filter-input" placeholder="Search all payments..." style="flex: 1;">
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Pending</option>
+                            <option>Paid</option>
+                            <option>Overdue</option>
+                            <option>Partial</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Time</option>
+                            <option>This Week</option>
+                            <option>This Month</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+
+                    <div class="payment-grid">
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-001</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Tech Solutions Inc.</div>
+                                </div>
+                                <div class="payment-amount">$12,500</div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Jan 15, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-002</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Global Manufacturing Co.</div>
+                                </div>
+                                <div class="payment-amount" style="color: #51cf66;">$8,750</div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Paid Date</span>
+                                    <span class="detail-value">Jan 02, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-paid">Paid</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2023-098</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Prime Logistics Group</div>
+                                </div>
+                                <div class="payment-amount" style="color: #c92a2a;">$3,500</div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Days Overdue</span>
+                                    <span class="detail-value" style="color: #c92a2a;">5 days</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-overdue">Overdue</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-003</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Retail Dynamics LLC</div>
+                                </div>
+                                <div class="payment-amount">$5,200</div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Due Date</span>
+                                    <span class="detail-value">Jan 20, 2025</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <div class="payment-title">INV-2024-004</div>
+                                    <div style="color: #6c757d; font-size: 0.9rem; margin-top: 0.3rem;">Prime Logistics Group</div>
+                                </div>
+                                <div class="payment-amount" style="color: #51cf66;">$18,900</div>
+                            </div>
+                            <div class="payment-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Paid Date</span>
+                                    <span class="detail-value">Dec 30, 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Status</span>
+                                    <span class="status-badge status-paid">Paid</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.onload = function() {
+            if (localStorage.getItem('walletConnected') !== 'true') {
+                alert('Please connect your wallet first!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const walletAddress = localStorage.getItem('walletAddress');
+            const userId = localStorage.getItem('userId');
+            
+            if (walletAddress) {
+                const shortAddress = walletAddress.substring(0, 4) + '...' + walletAddress.substring(walletAddress.length - 4);
+                document.getElementById('walletBadge').textContent = shortAddress + ' ● Connected';
+                document.getElementById('userAvatar').textContent = userId.charAt(5);
+            }
+        };
+
+        function switchTab(tabName) {
+            // Remove active class from all tabs and content
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to selected tab
+            event.target.classList.add('active');
+            
+            // Show corresponding content
+            document.getElementById(tabName + '-content').classList.add('active');
+        }
+
+        function sendReminder(invoiceNumber) {
+            alert('📧 Payment reminder sent to client for ' + invoiceNumber + '\n\nThe client will receive an email notification with payment details and due date.');
+        }
+
+        function sendUrgentReminder(invoiceNumber) {
+            if (confirm('Send urgent payment notice for ' + invoiceNumber + '?\n\nThis will notify the client that payment is overdue and requires immediate attention.')) {
+                alert('🚨 Urgent payment notice sent successfully!\n\nThe client has been notified of the overdue payment.');
+            }
+        }
+
+        function viewDetails(invoiceNumber) {
+            alert('📄 Opening detailed view for ' + invoiceNumber + '\n\nThis would show:\n- Full invoice details\n- Payment history\n- Transaction timeline\n- Contact information\n- Communication logs');
+        }
+
+        function markAsPaid(invoiceNumber) {
+            if (confirm('Mark ' + invoiceNumber + ' as paid?')) {
+                alert('✅ Invoice marked as paid successfully!\n\nPayment has been recorded in the system.');
+            }
+        }
+    </script>
+</body>
+</html>

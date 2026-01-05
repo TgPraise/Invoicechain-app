@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InvoiceChain</title>
+    <link rel="stylesheet" href="./dashboard.css">
+    <link rel="stylesheet" href="./global.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <!-- <div class="logo-icon">📄</div> -->
+                InvoiceChain
+            </div>
+            <div class="user-info">
+                <div class="wallet-badge" id="walletBadge">●●●● Connected</div>
+                <div class="user-avatar" id="userAvatar">U</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <span class="nav-icon">🏠</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="create-invoice.html" class="nav-link">
+                        <span class="nav-icon">➕</span>
+                        <span>Create Invoice</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="marketplace.html" class="nav-link">
+                        <span class="nav-icon">🏪</span>
+                        <span>Marketplace</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="transactions.html" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span>Transactions</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="payments.html" class="nav-link">
+                        <span class="nav-icon">💳</span>
+                        <span>Payment Tracking</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="welcome-section">
+                <h1 class="welcome-title" id="welcomeTitle">Welcome back!</h1>
+                <p class="welcome-subtitle">Manage your tokenized invoices and track your earnings in real-time</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">📄</div>
+                    </div>
+                    <div class="stat-label">Total Invoices</div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-change">+3 this month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">🔗</div>
+                    </div>
+                    <div class="stat-label">Active Listings</div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-change">2 pending sale</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">💰</div>
+                    </div>
+                    <div class="stat-label">Total Value</div>
+                    <div class="stat-value">$45,230</div>
+                    <div class="stat-change">+$8,400 this month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value">16</div>
+                    <div class="stat-change">94.7% success rate</div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="goToPage('create-invoice.html')">
+                        ➕ Create Invoice
+                    </button>
+                    <button class="action-btn" onclick="goToPage('marketplace.html')">
+                        🏪 Browse Marketplace
+                    </button>
+                    <button class="action-btn" onclick="goToPage('transactions.html')">
+                        📊 View Transactions
+                    </button>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2 class="section-title">Recent Activity</h2>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">📤</div>
+                    <div class="activity-details">
+                        <div class="activity-title">Invoice Tokenized</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                    <div class="activity-amount">$3,500</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">💸</div>
+                    <div class="activity-details">
+                        <div class="activity-title">Invoice Sold</div>
+                        <div class="activity-time">5 hours ago</div>
+                    </div>
+                    <div class="activity-amount">$5,200</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">✅</div>
+                    <div class="activity-details">
+                        <div class="activity-title">Payment Received</div>
+                        <div class="activity-time">1 day ago</div>
+                    </div>
+                    <div class="activity-amount">$2,800</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">🔗</div>
+                    <div class="activity-details">
+                        <div class="activity-title">Listed on Marketplace</div>
+                        <div class="activity-time">2 days ago</div>
+                    </div>
+                    <div class="activity-amount">$4,100</div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon">📄</div>
+                    <div class="activity-details">
+                        <div class="activity-title">Invoice Created</div>
+                        <div class="activity-time">3 days ago</div>
+                    </div>
+                    <div class="activity-amount">$6,300</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check if wallet is connected
+        window.onload = function() {
+            if (localStorage.getItem('walletConnected') !== 'true') {
+                alert('Please connect your wallet first!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Display user info
+            const walletAddress = localStorage.getItem('walletAddress');
+            const userId = localStorage.getItem('userId');
+            
+            if (walletAddress) {
+                const shortAddress = walletAddress.substring(0, 4) + '...' + walletAddress.substring(walletAddress.length - 4);
+                document.getElementById('walletBadge').textContent = shortAddress + ' ● Connected';
+                document.getElementById('welcomeTitle').textContent = 'Welcome back, ' + userId + '!';
+                document.getElementById('userAvatar').textContent = userId.charAt(5);
+            }
+        };
+
+        function goToPage(page) {
+            // For now, alert that pages are coming
+            if (page === 'create-invoice.html') {
+                window.location.href = "create-invoice.html";
+            } else if (page === 'marketplace.html') {
+                alert('Marketplace page - Coming in Section 4!');
+            } else if (page === 'transactions.html') {
+                alert('Transaction History page - Coming in Section 6!');
+            } else {
+                alert('This page will be available soon!');
+            }
+            // Uncomment when other pages are ready:
+            // window.location.href = page;
+        }
+    </script>
+
+
+</body>
+</html>

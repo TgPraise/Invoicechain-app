@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoiceChain - Tokenized Invoice Platform</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./global.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <!-- <div class="logo-icon">📄</div> -->
+                InvoiceChain
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Transform Your Invoices into Liquid Assets</h1>
+                <p class="subtitle">Tokenize, trade, and settle invoices instantly on the Algorand blockchain. Access working capital without waiting.</p>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔗</div>
+                        <div class="feature-title">Instant Tokenization</div>
+                        <div class="feature-desc">Convert invoices into tradeable digital tokens in seconds</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💼</div>
+                        <div class="feature-title">Open Marketplace</div>
+                        <div class="feature-desc">Buy and sell tokenized invoices with complete transparency</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">Fast Settlement</div>
+                        <div class="feature-desc">Track payments and settle transactions automatically</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <div class="feature-title">Blockchain Security</div>
+                        <div class="feature-desc">Powered by Algorand's secure and scalable network</div>
+                    </div>
+                </div>
+
+                <div class="connect-section">
+                    <button class="connect-btn" id="connectBtn" onclick="connectWallet()">
+                        Connect Wallet 
+                    </button>
+                    <div class="wallet-status" id="walletStatus">
+                        <div>✅ Wallet Connected Successfully!</div>
+                        <div class="wallet-id" id="walletId"></div>
+                        <div>
+                            <button class="continue-btn" onclick="goToDashboard()">Continue to Dashboard →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
